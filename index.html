@@ -306,6 +306,7 @@ const DATOS = {
   direccion: ["Aldama 31, 2a Sección", "Juchitán, Oaxaca"],
   mapa: "https://www.google.com/maps?cid=15429968131901888810",  // ficha de BOMM en Google Maps
   instagram: "bommpublicidad",    // sin @
+  facebook: "bommpublicidad",     // lo que va después de facebook.com/
   adobeFonts: "",                 // ID de tu proyecto web de Adobe Fonts, para cargar Alfarn 2
   sitio: "",                      // opcional: dirección final, para el QR
   repositorio: ""                 // opcional: enlace a tu código en GitHub
@@ -337,7 +338,8 @@ const DATOS = {
   [["WhatsApp", wa(""), [DATOS.whatsapp]],
    ["Citas", "", DATOS.horario],
    ["Dirección", DATOS.mapa, DATOS.direccion],
-   ["Instagram", "https://www.instagram.com/" + DATOS.instagram, ["@" + DATOS.instagram]]].forEach(([n, u, lineas]) => {
+   ["Instagram", "https://www.instagram.com/" + DATOS.instagram, ["@" + DATOS.instagram]],
+   ["Facebook", "https://www.facebook.com/" + DATOS.facebook, ["BOMM Publicidad"]]].forEach(([n, u, lineas]) => {
     const li = document.createElement("li"), a = document.createElement(u ? "a" : "div"), s = document.createElement("span"), b = document.createElement("strong");
     if (u) a.href = u;
     s.textContent = n; lineas.forEach(l => { const d = document.createElement("div"); d.textContent = l; b.append(d); });
