@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOMM Publicidad</title>
-<meta name="claude:search" content="Sitio web de una página para BOMM, estudio gráfico en Juchitán, Oaxaca. Muestra siete servicios con sus íconos y enlace para cotizar por WhatsApp, horario, dirección y código QR. El visitante escribe su marca y la ve en una tarjeta, una lona, una playera y una bolsa. Fondo blanco con franjas coral, azul, verde y ámbar.">
+<meta name="claude:search" content="Sitio web de una página para BOMM, estudio gráfico en Juchitán, Oaxaca. Muestra siete servicios con sus íconos y enlace para cotizar por WhatsApp, horario, dirección y código QR. Tiene fotos de trabajos reales, galería con filtros y botón para agendar cita. Fondo blanco con franjas coral, azul, verde y ámbar.">
 <meta name="description" content="BOMM, estudio gráfico en Juchitán, Oaxaca: lonas, vinil, impresión digital, serigrafía, bordado, señalética, toldos, sellos y rotulación.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Montserrat:wght@500;600&display=swap">
 <style>
@@ -41,19 +41,17 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underli
 h1{margin:0}
 #rotulo{display:flex;align-items:center;height:clamp(66px,18.3vw,266px);white-space:nowrap}
 #rotulo svg{width:100%;height:100%}
-#palabra{font:var(--gordo);font-stretch:125%;letter-spacing:-.02em}
-#palabra span{display:inline-block}
 .bajo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 6vw;align-items:end;margin-top:clamp(26px,3.5vw,48px)}
 .bajo>p{font-size:clamp(21px,2.3vw,29px);line-height:1.25}
-#pintar label{display:block;font-weight:600;margin-bottom:8px}
-.campo{display:flex;flex-wrap:wrap;gap:12px}
-input{flex:1 1 220px;height:56px;border:3px solid #000;border-radius:0;background:#fff;color:#000;padding:0 16px;font:600 19px Montserrat,sans-serif}
-input::placeholder{color:#595959;font-weight:500}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.boton{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#000;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.boton:hover{background:#2b2b2b}
+.verde{background:#25d366;color:#000}.verde:hover{background:#1fbd5a}
 button{min-height:56px;padding:0 24px;border:0;border-radius:0;background:#000;color:#fff;font:600 18px Montserrat,sans-serif;cursor:pointer}
 button:hover{background:#2b2b2b}
 .cierre i{margin-left:auto}
 .cierre i:nth-child(1){width:51%}.cierre i:nth-child(2){width:55%}.cierre i:nth-child(3){width:59%}.cierre i:nth-child(4){width:63%}
-@media(max-width:820px){nav{position:static;padding:10px max(5vw,16px) 0;justify-content:flex-end}.bajo{grid-template-columns:minmax(0,1fr)}.portada{padding-top:36px}}
+@media(max-width:820px){nav{position:static;padding:10px max(5vw,16px) 0;justify-content:flex-end}.bajo{grid-template-columns:minmax(0,1fr)}.portada{padding-top:36px}.acciones{justify-content:flex-start}}
 </style>
 <header>
   <div class="franjas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -62,63 +60,13 @@ button:hover{background:#2b2b2b}
 <main>
 <section>
   <div class="portada lado">
-    <h1 aria-label="BOMM Publicidad"><div id="rotulo"><svg id="logo" aria-hidden="true"><use href="#letras"/></svg><span id="palabra" aria-hidden="true" hidden></span></div></h1>
+    <h1 aria-label="BOMM Publicidad"><div id="rotulo"><svg id="logo" aria-hidden="true"><use href="#letras"/></svg></div></h1>
     <div class="bajo">
       <p>Estudio gráfico en Juchitán. Diseñamos, imprimimos y rotulamos lo que tu negocio necesita.</p>
-      <form id="pintar"><label for="marca">Prueba tu marca con nuestros colores</label><div class="campo"><input id="marca" maxlength="14" autocomplete="off" placeholder="Nombre de tu negocio"><button type="submit">Ver aplicaciones</button></div></form>
+      <div class="acciones"><a class="boton verde" data-cotiza="" href="#contacto">Cotizar por WhatsApp</a><a class="boton" data-cita href="#contacto">Agendar cita</a></div>
     </div>
   </div>
   <div class="franjas cierre" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-</section>
-
-<!-- APLICACIONES: cuatro bloques, en el orden de las letras del logo -->
-<style>
-#aplicaciones{padding-top:clamp(52px,7vw,100px)}
-.bloques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.bloques article{background:var(--c);display:flex;flex-direction:column}
-.bloques svg{display:block;width:100%;height:clamp(230px,31vw,430px)}
-.bloques h3{margin:0;padding:14px max(5vw,16px) clamp(24px,3vw,36px)}
-.bloques text{font:900 10px Archivo,"Arial Black",sans-serif;font-stretch:125%;text-anchor:middle;dominant-baseline:central}
-@media(max-width:640px){.bloques{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="aplicaciones">
-  <h2 class="lado">Tu marca en papel, lona, tela y bolsa</h2>
-  <div class="bloques">
-    <article style="--c:var(--coral)">
-      <svg viewBox="0 0 600 380" aria-hidden="true">
-        <g transform="rotate(-7 300 200)"><path fill="#c9431c" d="M162 72h300v180H162z"/><path d="M150 60h300v180H150z"/><g transform="translate(26 24)"><path fill="#f2643c" d="M150 60h92v13h-92z"/><path fill="#318dc3" d="M150 73h80v13h-80z"/><path fill="#b9d531" d="M150 86h68v13h-68z"/><path fill="#fcb42f" d="M150 99h56v13h-56z"/></g><path fill="#fff" d="M176 190h104v7H176zM176 206h70v7h-70z"/>
-        <path fill="#c9431c" d="M232 172h300v180H232z"/><path fill="#fff" d="M220 160h300v180H220z"/><text data-w="236" data-h="76" data-c x="370" y="250"></text></g>
-      </svg>
-      <h3>Tarjetas de presentación</h3>
-    </article>
-    <article style="--c:var(--azul)">
-      <svg viewBox="0 0 600 380" aria-hidden="true">
-        <path fill="#1f6c9c" d="M-900 318h2400v62H-900z"/><path fill="#0e3f5e" d="M196 236h16v90h-16zM388 236h16v90h-16z"/><path stroke="#0e3f5e" stroke-width="5" d="M204 240l192 76M396 240L204 316"/>
-        <path fill="#0e3f5e" d="M82 66h460v184H82z"/><path fill="#fff" d="M70 54h460v184H70z"/>
-        <path fill="#f2643c" d="M530 182H330v14h200z"/><path fill="#318dc3" d="M530 196H312v14h218z"/><path fill="#b9d531" d="M530 210H294v14h236z"/><path fill="#fcb42f" d="M530 224H276v14h254z"/>
-        <text data-w="400" data-h="92" data-c x="300" y="120"></text><path fill="none" stroke="#000" stroke-width="5" d="M62 250h476M170 54V34h26M300 54V34h26M430 54V34h26"/>
-      </svg>
-      <h3>Lonas con estructura metálica</h3>
-    </article>
-    <article style="--c:var(--verde)">
-      <svg viewBox="0 0 600 380" aria-hidden="true">
-        <path fill="#829a12" d="M236 40l-96 40-58 104 62 36 32-44v196h280V176l32 44 62-36-58-104-96-40z"/>
-        <path fill="#fff" d="M222 26l-96 40-58 104 62 36 32-44v196h280V162l32 44 62-36-58-104-96-40c-12 34-108 34-160 0z"/><path fill="none" stroke="#d9d9d9" stroke-width="5" d="M162 162v-40M442 162v-40M214 29c22 52 154 52 176 0"/>
-        <path fill="#f2643c" d="M442 296H342v12h100z"/><path fill="#318dc3" d="M442 308H330v12h112z"/><path fill="#b9d531" d="M442 320H318v12h124z"/><path fill="#fcb42f" d="M442 332H306v12h136z"/>
-        <text data-w="216" data-h="72" data-c x="302" y="190"></text>
-      </svg>
-      <h3>Playeras</h3>
-    </article>
-    <article style="--c:var(--ambar)">
-      <svg viewBox="0 0 600 380" aria-hidden="true">
-        <path fill="#d48a0c" d="M196 350h244l60 18H230z"/><path fill="none" stroke="#000" stroke-width="7" d="M252 92V64a44 44 0 0 1 88 0v28"/>
-        <path fill="#fff" d="M170 82h252v272H170z"/><path fill="#d9d9d9" d="M422 82l34 26v230l-34 16z"/>
-        <path fill="#f2643c" d="M170 290h150v16H170z"/><path fill="#318dc3" d="M170 306h136v16H170z"/><path fill="#b9d531" d="M170 322h122v16H170z"/><path fill="#fcb42f" d="M170 338h108v16H170z"/>
-        <text data-w="212" data-h="74" data-c x="296" y="190"></text>
-      </svg>
-      <h3>Bolsas</h3>
-    </article>
-  </div>
 </section>
 
 <!-- SERVICIOS -->
@@ -149,6 +97,28 @@ button:hover{background:#2b2b2b}
     <li><svg viewBox="0 0 212 212" aria-hidden="true"><circle cx="106" cy="106" r="106" fill="#f2643c"/><path transform="translate(6 6)" fill="#fff" d="M85.4 167.1C83.6 166.4 82.0 165.2 80.9 164.0C79.2 161.9 79.3 162.8 79.1 135.6C79.0 120.7 78.9 110.4 78.7 110.3C78.2 109.8 58.5 109.9 58.2 110.4C58.0 110.8 58.0 154.4 58.3 154.7C58.4 154.8 60.9 154.9 63.9 155.0C70.0 155.1 70.8 155.3 72.9 157.8C74.8 159.9 75.8 164.3 74.8 166.2C74.3 167.1 32.8 167.2 32.3 166.3C30.8 163.4 32.6 158.5 36.0 156.2C37.6 155.1 39.0 154.9 43.3 154.7C44.8 154.7 45.6 154.5 45.8 154.2C46.2 153.5 46.1 81.1 45.7 80.8C45.3 80.5 38.9 80.1 34.5 80.1C33.2 80.1 32.6 80.0 32.3 79.7C31.9 79.2 31.7 73.8 31.6 52.5L31.6 47.1L32.6 46.5C33.2 46.1 34.0 46.0 35.4 46.0C37.5 46.0 38.0 45.7 38.0 44.4C37.8 38.1 38.0 34.4 38.4 34.0C38.9 33.5 41.0 33.5 59.9 33.5C71.4 33.5 93.8 33.5 109.6 33.5C131.0 33.5 138.6 33.6 139.6 33.9C144.0 35.0 147.2 38.7 148.3 43.6C148.8 46.1 148.6 46.0 154.6 46.0C160.8 46.0 161.8 46.3 163.7 48.5C165.1 50.2 165.5 51.3 165.9 55.8C166.1 57.6 166.3 59.4 166.4 59.9C166.4 60.4 166.8 64.3 167.3 68.5C167.7 72.8 168.1 76.4 168.2 76.7C168.3 76.9 168.2 77.6 168.0 78.3C167.5 80.2 166.7 80.5 161.9 80.4C159.6 80.4 157.8 80.4 157.7 80.5C157.3 80.9 157.5 147.8 157.9 148.0C158.1 148.2 160.2 148.3 162.6 148.3C166.8 148.2 168.3 148.5 168.8 149.2C168.9 149.4 169.0 151.0 169.1 152.9C169.5 161.4 167.0 165.5 160.4 167.3C157.3 168.1 87.4 167.9 85.4 167.1ZM138.8 163.1C156.4 162.9 160.8 162.8 161.4 162.5C163.7 161.3 165.1 158.4 165.0 154.9L164.9 152.6L132.8 152.5C111.9 152.5 100.5 152.6 100.3 152.8C100.1 153.0 100.0 153.6 100.1 154.7C100.3 156.8 99.8 159.2 98.8 161.4C98.2 162.7 98.1 163.1 98.4 163.3C98.6 163.4 102.9 163.5 107.9 163.4C112.9 163.3 126.8 163.2 138.8 163.1ZM92.0 162.5C94.8 161.1 95.5 159.7 95.8 155.0C96.1 150.4 96.3 148.5 96.4 148.4C96.4 148.3 109.1 148.2 124.6 148.2C140.1 148.2 152.8 148.0 152.9 148.0C153.0 147.9 153.1 131.3 153.1 111.2C153.1 69.1 153.2 72.0 150.4 68.2C148.7 65.8 146.5 64.4 143.4 63.4C141.6 62.8 140.2 62.8 109.8 62.8C76.4 62.8 77.0 62.8 78.5 64.0C79.2 64.6 81.2 67.6 81.8 68.9C83.0 71.8 83.1 73.2 83.1 84.1C83.1 89.9 83.1 109.4 83.2 127.4L83.3 160.2L84.2 161.2C86.2 163.3 89.4 163.8 92.0 162.5ZM69.2 162.5C70.5 162.0 70.5 161.7 69.1 160.6C67.7 159.4 65.7 158.7 64.7 159.0C63.8 159.4 63.8 159.4 64.6 160.8C65.3 162.2 65.5 162.4 67.0 162.7C67.5 162.8 68.0 162.9 68.1 162.9C68.1 162.9 68.6 162.7 69.2 162.5ZM60.0 162.2C60.2 161.6 58.8 160.0 57.4 159.5C56.1 158.9 40.8 158.8 39.6 159.4C38.5 159.8 36.8 161.4 36.8 161.9C36.8 162.2 38.8 162.3 46.4 162.4C51.7 162.5 56.9 162.5 57.9 162.6C59.4 162.6 59.8 162.5 60.0 162.2ZM52.9 154.6L53.5 154.1L53.5 117.7C53.5 97.7 53.4 81.1 53.3 81.0C52.9 80.3 50.5 80.7 50.2 81.5C50.0 82.0 49.9 95.5 49.9 118.1C49.9 157.0 49.8 154.4 51.4 154.9C52.1 155.2 52.2 155.2 52.9 154.6ZM78.9 104.8C79.6 103.3 79.0 102.4 77.1 102.2C73.5 101.8 58.7 101.9 58.3 102.4C57.9 102.9 58.1 105.2 58.5 105.5C58.7 105.6 63.3 105.7 68.7 105.6L78.5 105.6L78.9 104.8ZM78.7 97.4C79.1 97.1 79.1 81.0 78.7 80.6C78.2 80.2 58.5 80.3 58.3 80.8C57.9 81.3 57.9 97.3 58.2 97.6C58.5 97.9 78.3 97.7 78.7 97.4ZM162.4 75.8C163.5 75.6 163.6 75.4 163.6 74.3C163.5 73.6 162.9 67.3 162.8 66.5C162.7 66.0 162.6 64.9 162.5 64.0C162.3 62.2 162.0 59.5 161.9 58.3C161.8 57.9 161.7 56.5 161.6 55.2C161.3 52.6 160.9 51.4 159.9 50.7C159.3 50.3 154.1 50.2 109.5 50.2L59.8 50.2L59.8 50.9C59.8 51.5 60.2 55.8 60.5 58.0C60.6 58.6 60.9 61.1 61.1 63.7C61.4 66.2 61.8 69.9 62.0 71.8C62.2 73.8 62.5 75.4 62.5 75.5C62.8 75.7 78.3 75.7 78.6 75.5C79.4 75.0 78.5 71.5 76.9 69.1C75.1 66.4 71.9 64.0 69.3 63.5C67.9 63.3 67.9 63.4 68.5 68.1C69.1 71.8 69.1 72.1 68.6 72.8C67.7 74.2 65.7 74.0 65.0 72.6C64.4 71.4 63.1 60.8 63.4 59.9C63.9 58.6 63.9 58.6 83.0 58.6C93.0 58.6 114.0 58.6 129.7 58.6C161.7 58.6 159.6 58.4 159.6 60.6C159.6 62.5 159.2 62.7 155.1 62.8C152.0 62.9 151.9 63.0 153.5 65.0C155.6 67.7 156.7 70.4 157.1 73.6C157.3 75.2 157.7 75.6 159.1 75.8C159.6 75.9 160.1 76.0 160.2 76.1C160.3 76.2 160.6 76.2 160.8 76.1C161.1 76.0 161.8 75.9 162.4 75.8ZM57.5 75.6C58.0 75.6 58.0 75.4 57.9 74.1C57.8 73.2 57.6 71.0 57.4 69.2C57.2 67.4 57.0 65.4 57.0 64.8C56.9 64.2 56.7 62.2 56.5 60.5C55.5 49.3 56.6 50.2 44.8 50.3L36.0 50.4L35.9 62.7C35.9 70.0 36.0 75.3 36.1 75.5C36.4 75.7 43.1 75.8 57.5 75.6ZM48.1 45.5C49.1 43.8 44.0 37.4 42.5 38.4C42.0 38.7 42.1 45.6 42.5 45.9C43.3 46.2 47.8 45.9 48.1 45.5ZM144.0 45.5C144.6 44.6 142.8 40.8 141.3 39.6C138.5 37.5 143.0 37.7 94.1 37.7C69.9 37.7 50.2 37.8 50.1 37.9C50.0 38.1 50.4 39.1 51.0 40.3C51.6 41.5 52.0 42.7 52.0 43.0C52.0 43.6 52.7 45.4 53.1 45.8C53.2 45.9 73.7 46.0 98.5 46.0C140.2 46.0 143.8 46.0 144.0 45.5Z"/></svg><h3>Rotulación</h3><p>Vehicular y de oficina, stickers y etiquetas, pines, laminado, grabado y corte láser.</p><a data-cotiza="Rotulación" href="#contacto">Cotizar</a></li>
     <li class="otra"><h3>¿Necesitas otra cosa?</h3><p>Mándanos una foto o una idea y te decimos cómo hacerla.</p><a data-cotiza="" href="#contacto">Escribir por WhatsApp</a></li>
   </ul>
+</section>
+
+<!-- APLICACIONES REALES: cada foto abre la galería con ese filtro -->
+<style>
+#aplicaciones{padding-top:clamp(56px,7vw,104px)}
+#aplicaciones>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#aplicaciones button{display:block;padding:0;text-align:left;background:var(--c);color:#000}
+#aplicaciones img{display:block;width:100%;height:auto;aspect-ratio:1.44;object-fit:cover}
+#aplicaciones button span{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:baseline;padding:16px max(5vw,16px) 18px;font-size:16px}
+#aplicaciones u{text-underline-offset:5px}
+#aplicaciones b{font:900 clamp(17px,2vw,24px)/1.2 var(--titulos);font-stretch:125%}
+#aplicaciones button:focus-visible{outline:5px solid #000;outline-offset:-5px}
+@media(max-width:640px){#aplicaciones>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="aplicaciones">
+  <h2 class="lado">Hecho en BOMM, visto en la calle</h2>
+  <div>
+    <button type="button" data-filtro="letreros" style="--c:var(--coral)"><img src="fotos/portada-letreros.webp" width="1440" height="1000" alt="Letras 3D de SPIE en la fachada de un edificio"><span><b>Letras 3D y letreros</b><u>Ver trabajos</u></span></button>
+    <button type="button" data-filtro="toldos" style="--c:var(--azul)"><img src="fotos/portada-toldos.webp" width="1440" height="1000" alt="Toldos y letrero en la fachada de Sargento Pimienta"><span><b>Toldos</b><u>Ver trabajos</u></span></button>
+    <button type="button" data-filtro="textil" style="--c:var(--verde)"><img src="fotos/portada-playeras.webp" width="1440" height="1000" alt="Playeras estampadas de Sargento Pimienta"><span><b>Playeras</b><u>Ver trabajos</u></span></button>
+    <button type="button" data-filtro="promocionales" style="--c:var(--ambar)"><img src="fotos/portada-bolsas.webp" width="1440" height="1000" alt="Bolsas de manta y yute con flores rojas"><span><b>Bolsas y promocionales</b><u>Ver trabajos</u></span></button>
+  </div>
 </section>
 
 <!-- TRABAJOS: franja de fotos con enlace a cada publicación -->
@@ -222,7 +192,8 @@ button:hover{background:#2b2b2b}
 <style>
 #contacto{padding-bottom:clamp(44px,6vw,80px)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:center;max-width:1440px;margin:auto}
-#datos{margin:20px 0 0;padding:0;list-style:none;border-bottom:3px solid #000}
+#cita{margin-top:20px}
+#datos{margin:30px 0 0;padding:0;list-style:none;border-bottom:3px solid #000}
 #datos li>*{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline;padding:14px 0;text-decoration:none;border-top:3px solid #000}
 #datos span{flex:0 0 100px}
 #datos strong{flex:1 1 240px;font-size:17px;line-height:1.5;font-weight:500;color:var(--petroleo);overflow-wrap:anywhere}
@@ -236,7 +207,7 @@ footer{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;a
 footer>div{display:grid;gap:8px}
 </style>
 <section id="contacto" class="lado"><div class="dos">
-  <div><h2 style="margin-bottom:.4em">Visítanos o escríbenos</h2><ul id="datos"></ul></div>
+  <div><h2 style="margin-bottom:.4em">Agenda tu cita</h2><p>Atendemos únicamente con cita. Escríbenos por WhatsApp qué necesitas y acordamos juntos el día y la hora.</p><a id="cita" class="boton verde" data-cita href="#contacto">Agendar por WhatsApp</a><ul id="datos"></ul></div>
   <figure><div id="qr" role="img" aria-label="Código QR para abrir esta página"></div><figcaption id="pie"></figcaption><button id="bajar" type="button" hidden>Descargar QR</button></figure>
 </div></section>
 </main>
@@ -330,55 +301,13 @@ const DATOS = {
 /* ================================================= */
 {
   const $ = id => document.getElementById(id);
-  const COLORES = ["#f2643c", "#318dc3", "#b9d531", "#fcb42f"];
-  const rotulo = $("rotulo"), palabra = $("palabra");
-  let marca = "";
-
-  // Cada letra toma un color, en el orden del logo
-  const letras = (nodo, texto, crea, atributo) => nodo.replaceChildren(...[...texto].map((l, i) => {
-    const e = crea(); e.textContent = l === " " ? "\u00a0" : l;
-    e.setAttribute(atributo, (atributo === "style" ? "color:" : "") + COLORES[i % 4]); return e;
-  }));
-  const pinta = () => {
-    $("logo").style.display = marca ? "none" : "";
-    palabra.hidden = !marca;
-    if (marca) {
-      letras(palabra, marca, () => document.createElement("span"), "style");
-      palabra.style.fontSize = "100px";
-      palabra.style.fontSize = Math.min(100 * rotulo.clientWidth / palabra.offsetWidth * .99, rotulo.clientHeight * 1.3) + "px";
-    }
-    document.querySelectorAll("text[data-w]").forEach(e => {
-      // Sin texto se muestra el logo real de BOMM
-      let u = e.nextElementSibling;
-      if (u?.tagName !== "use") {
-        u = document.createElementNS("http://www.w3.org/2000/svg", "use");
-        const w = +e.dataset.w, h = w / 4.925;
-        for (const [k, v] of Object.entries({ href: "#letras", width: w, height: h, x: e.getAttribute("x") - w / 2, y: e.getAttribute("y") - h / 2 })) u.setAttribute(k, v);
-        if (!("c" in e.dataset)) u.style.setProperty("--l", "#fff");
-        e.after(u);
-      }
-      u.style.display = marca ? "none" : ""; e.style.display = marca ? "" : "none";
-      if (!marca) return;
-      const t = marca;
-      if ("c" in e.dataset) letras(e, t, () => document.createElementNS("http://www.w3.org/2000/svg", "tspan"), "fill");
-      else e.textContent = t;
-      e.style.fontSize = "100px";
-      e.style.fontSize = Math.min(100 * e.dataset.w / e.getComputedTextLength(), e.dataset.h) + "px";
-    });
-  };
-  const cambia = v => { marca = v.trim().toUpperCase(); pinta(); };
-  $("marca").addEventListener("input", e => cambia(e.target.value));
-  $("pintar").addEventListener("submit", e => { e.preventDefault(); $("aplicaciones").scrollIntoView(); });
-  const medida = new ResizeObserver(pinta); medida.observe(rotulo);
-  document.fonts.ready.then(pinta);
-  window.claude?.hot?.snapshot?.(() => ({ v: $("marca").value }));
-  window.claude?.hot?.ready?.(d => { if (d?.v) { $("marca").value = d.v; cambia(d.v); } });
-
   // Contacto
   const wa = servicio => "https://wa.me/52" + DATOS.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(servicio ? "¡Hola, BOMM! Me gustaría pedir una cotización de: " + servicio : "¡Hola, BOMM! Me gustaría pedir una cotización.");
+  const cita = wa("").split("?")[0] + "?text=" + encodeURIComponent("¡Hola, BOMM! Me gustaría agendar una cita.\nMi nombre: \nQué necesito: \n¿Qué días tienen disponibles?");
+  document.querySelectorAll("[data-cita]").forEach(a => { a.href = cita; });
   document.querySelectorAll("[data-cotiza]").forEach(a => { a.href = wa(a.dataset.cotiza); if (a.dataset.cotiza) a.setAttribute("aria-label", "Cotizar " + a.dataset.cotiza + " por WhatsApp"); });
   [["WhatsApp", wa(""), [DATOS.whatsapp]],
-   ["Horario", "", DATOS.horario],
+   ["Citas", "", DATOS.horario],
    ["Dirección", DATOS.mapa, DATOS.direccion],
    ["Instagram", "https://www.instagram.com/" + DATOS.instagram, ["@" + DATOS.instagram]]].forEach(([n, u, lineas]) => {
     const li = document.createElement("li"), a = document.createElement(u ? "a" : "div"), s = document.createElement("span"), b = document.createElement("strong");
@@ -423,6 +352,7 @@ const DATOS = {
   visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
   visor.addEventListener("keydown", e => { if (e.key === "ArrowLeft") abre(actual - 1); if (e.key === "ArrowRight") abre(actual + 1); });
   muestra();
+  document.querySelectorAll("[data-filtro]").forEach(b => b.addEventListener("click", () => { tipo = b.dataset.filtro; muestra(); $("galeria").scrollIntoView(); }));
 
   // Franja de trabajos: avanza de izquierda a derecha; también se puede deslizar con el dedo
   const cinta = $("cinta"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
