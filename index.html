@@ -313,6 +313,15 @@ const DATOS = {
 /* ================================================= */
 {
   const $ = id => document.getElementById(id);
+  // Siempre abrir arriba, y que el menú no cambie el link
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  scrollTo(0, 0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const d = document.querySelector(a.getAttribute("href"));
+    if (d && !a.matches("[data-cotiza],[data-cita]")) { e.preventDefault(); d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+  }));
+
   // Logo: cada letra salta al pasar el mouse o tocarla
   document.querySelectorAll("#logo path").forEach(p => {
     const salta = () => { p.classList.remove("salta"); void p.getBBox(); p.classList.add("salta"); };
